@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PancreaScan — AI-Powered Pancreatic Cancer Detection</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4" />
+          </svg>
+        </span>
+        PancreaScan
+      </a>
+      <ul class="nav-links">
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="link-btn">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span>AI-Powered Pancreatic Cancer Detection</span>
+        <h1>Early Detection<br><span class="accent">Saves Lives.</span></h1>
+        <p class="lead">Upload your CT scan and receive an AI-powered pancreatic tumor analysis in under 90
+          seconds. Clinically validated. HIPAA compliant. Radiologist reviewed.</p>
+        <div class="hero-ctas">
+          <a href="signup.html" class="btn btn-primary btn-lg">Start free
+            scan analysis →</a>
+          <a href="doctors.html" class="btn btn-outline btn-lg">📞 Talk to a
+            doctor</a>
+        </div>
+        <div class="trust-row">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>FDA cleared algorithm</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>HIPAA compliant</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>No referral needed</span>
+        </div>
+      </div>
+
+      <div class="scan-card">
+        <div class="scan-card-head">
+          <span class="scan-status"><span class="blink"></span>ANALYZING...</span>
+          <span class="scan-id">PAT-2024-0847</span>
+        </div>
+        <div class="scan-viewport">
+          <span class="label tl">CT SCAN</span>
+          <span class="label tr">AXIAL</span>
+          <span class="label bl">HU: -30 → 100</span>
+          <span class="label br">5 cm</span>
+          <svg class="scan-rings" width="240" height="240" viewBox="0 0 240 240">
+            <circle cx="120" cy="120" r="110" fill="none" stroke="#1c3252" stroke-width="1" />
+            <circle cx="120" cy="120" r="80" fill="none" stroke="#1c3252" stroke-width="1" />
+            <path d="M70 115 Q 120 90 170 115" fill="none" stroke="#2c9c82" stroke-width="1.5" opacity="0.7" />
+            <path d="M75 128 Q 120 105 165 128" fill="none" stroke="#2c9c82" stroke-width="1.5" opacity="0.7" />
+            <ellipse cx="120" cy="150" rx="18" ry="22" fill="#3a4f6b" opacity="0.6" />
+            <line x1="120" y1="20" x2="120" y2="220" stroke="#233c5e" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="20" y1="120" x2="220" y2="120" stroke="#233c5e" stroke-width="1" stroke-dasharray="4 4" />
+          </svg>
+        </div>
+        <div class="scan-result">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 12l3 3 5-6" />
+          </svg>
+          <div>
+            <div class="title">No malignant findings</div>
+            <div class="meta">Confidence: 97.3% · Analyzed in 84s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div>
+        <div class="num">97.4%</div>
+        <div class="cap">Detection accuracy</div>
+      </div>
+      <div>
+        <div class="num">&lt;90s</div>
+        <div class="cap">Analysis time</div>
+      </div>
+      <div>
+        <div class="num">50,000+</div>
+        <div class="cap">Scans analyzed</div>
+      </div>
+      <div>
+        <div class="num">320+</div>
+        <div class="cap">Partner hospitals</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="block light-bg" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps to peace of mind</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <span class="step-arrow">›</span>
+          <h3>Create Account</h3>
+          <p>Register securely as a patient. Takes under 2 minutes with email verification.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <span class="step-arrow">›</span>
+          <h3>Upload CT Scan</h3>
+          <p>Drag and drop your DICOM, PNG, or JPEG CT scan images — up to 500 MB.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Get Results</h3>
+          <p>Receive a detailed AI-powered diagnostic report with confidence scores in under 90 seconds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="block" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>Built for accuracy, built for patients</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-2 2.8V13a3 3 0 0 0 2 2.8V17a4 4 0 0 0 8 0v-1.2a3 3 0 0 0 2-2.8V9.8a3 3 0 0 0-2-2.8V6a4 4 0 0 0-4-4z" />
+            </svg></div>
+          <h3>Deep Learning AI</h3>
+          <p>PancreasNet v4.2 trained on 200,000+ annotated CT scans from leading oncology institutions
+            worldwide.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+            </svg></div>
+          <h3>90-Second Analysis</h3>
+          <p>From upload to full diagnostic report in under 90 seconds — no waiting days for results.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" />
+            </svg></div>
+          <h3>HIPAA Compliant</h3>
+          <p>End-to-end AES-256 encryption and full HIPAA compliance. Your imaging data stays private.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4v14a2 2 0 0 0 2 2h14M8 8v9M13 4v13M18 11v6" />
+            </svg></div>
+          <h3>Radiologist Review</h3>
+          <p>All flagged results are reviewed by board-certified radiologists within 4 hours.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 17l6-6 4 4 8-8M21 7v6h-6" />
+            </svg></div>
+          <h3>Longitudinal Tracking</h3>
+          <p>Monitor changes over time with built-in scan comparison and trend visualization.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+            </svg></div>
+          <h3>Clinical Reports</h3>
+          <p>Downloadable structured PDF reports compatible with all major EHR systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="block light-bg" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <h2>Trusted by patients and physicians</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"PancreaScan flagged an early-stage finding that a previous scan missed. That
+            early detection changed everything for me."</p>
+          <div class="testi-author">
+            <div class="name">Robert Chen</div>
+            <div class="role">Patient, Stage I survivor</div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"As a radiologist, I appreciate the precision and explainability of the
+            output. It has become part of our standard workflow."</p>
+          <div class="testi-author">
+            <div class="name">Dr. Amanda Torres</div>
+            <div class="role">Radiologist, UCSF Medical Center</div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"The platform is incredibly easy to navigate. My results were ready before I
+            even left the imaging center."</p>
+          <div class="testi-author">
+            <div class="name">Linda Okafor</div>
+            <div class="role">Patient, Annual screening</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Don't wait for symptoms.</h2>
+      <p>Pancreatic cancer is most treatable when caught early. Upload your scan today.</p>
+      <a href="signup.html" class="btn btn-primary btn-lg">Create your free
+        account →</a>
+      <div class="micro">No credit card required · HIPAA compliant · Results in 90 seconds</div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <span class="logo-mark" style="width:30px;height:30px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="width:16px;height:16px;">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4" />
+          </svg>
+        </span>
+        PancreaScan
+      </div>
+      <div class="footer-legal">
+        © 2026 PancreaScan Medical Technologies, Inc. FDA-cleared AI diagnostic support tool. Not a substitute
+        for professional medical advice, diagnosis, or treatment.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

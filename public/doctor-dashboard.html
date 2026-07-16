@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard — PancreaScan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dashboard-header-card {
+      background: var(--navy);
+      color: var(--white);
+      padding: 32px;
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .dashboard-header-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+    .tabs-row {
+      display: flex;
+      gap: 16px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: none;
+      padding: 12px 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gray-500);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--teal);
+    }
+    .list-container {
+      display: grid;
+      gap: 16px;
+    }
+    .inquiry-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .inquiry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .inquiry-body {
+      font-size: 14.5px;
+      color: var(--gray-700);
+      line-height: 1.6;
+    }
+    .inquiry-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .status-pill.pending {
+      background: #fff8eb;
+      color: #cca43b;
+    }
+    .status-pill.resolved {
+      background: #e6f6f2;
+      color: var(--teal-dark);
+    }
+    .patient-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 900px) {
+      .patient-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .patient-list-sidebar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      height: 600px;
+      overflow-y: auto;
+    }
+    .patient-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: none;
+      margin-bottom: 8px;
+      transition: background 0.15s;
+    }
+    .patient-item-btn:hover {
+      background: var(--surface-light);
+    }
+    .patient-item-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .patient-item-btn h4 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+    .patient-item-btn p {
+      margin: 0;
+      font-size: 12.5px;
+      color: inherit;
+      opacity: 0.7;
+    }
+    .patient-detail-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      min-height: 400px;
+    }
+    .patient-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 20px 0 32px;
+      padding: 16px;
+      background: var(--surface-light);
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4" />
+          </svg>
+        </span>
+        PancreaScan
+      </a>
+      <ul class="nav-links" id="dynamic-nav-links">
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+      </ul>
+      <div class="nav-actions" id="nav-user-actions">
+        <!-- Main JS handles user meta here -->
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+    <div class="dashboard-header-card">
+      <div>
+        <div class="eyebrow" style="color: var(--teal);">Oncology Portal</div>
+        <h2 id="doctor-welcome">Dr. Welcome</h2>
+        <p style="color: var(--gray-500); margin-top: 4px; font-size: 14.5px;">Clinician Dashboard & Diagnostic Records Access</p>
+      </div>
+    </div>
+
+    <!-- Tab Buttons -->
+    <div class="tabs-row">
+      <button class="tab-btn active" id="tab-callbacks-btn" onclick="switchTab('callbacks')">Callback Inquiries</button>
+      <button class="tab-btn" id="tab-patients-btn" onclick="switchTab('patients')">Patient Explorer</button>
+    </div>
+
+    <!-- Callback Inquiries View -->
+    <div id="view-callbacks" class="tab-view">
+      <h3 style="margin-bottom: 16px; font-size: 20px;">Callback Requests</h3>
+      <div class="list-container" id="callbacks-list-container">
+        <p style="color: var(--gray-500);">Loading inquiries...</p>
+      </div>
+    </div>
+
+    <!-- Patient Explorer View (hidden initially) -->
+    <div id="view-patients" class="tab-view" style="display: none;">
+      <div class="patient-grid">
+        <!-- Left list -->
+        <div class="patient-list-sidebar">
+          <h3 style="margin-bottom: 16px; font-size: 17px; color: var(--navy);">Patient Directory</h3>
+          <div id="patients-list-sidebar-container">
+            <p style="color: var(--gray-500); font-size: 14px;">Loading patient database...</p>
+          </div>
+        </div>
+
+        <!-- Right panel details -->
+        <div class="patient-detail-panel" id="patient-detail-panel">
+          <div style="text-align: center; padding: 80px 20px; color: var(--gray-500);">
+            <svg style="margin: 0 auto 16px; opacity: 0.4;" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <h3>Select a patient profile to review</h3>
+            <p>Select a patient from the list on the left to inspect their profile details, demographics, and complete CT scan AI detection results history.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <span class="logo-mark" style="width:30px;height:30px;background:var(--teal);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="width:16px;height:16px;">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4" />
+          </svg>
+        </span>
+        PancreaScan
+      </div>
+      <div class="footer-legal">
+        © 2026 PancreaScan Medical Technologies, Inc. Authorized Clinician Access Portal.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/doctor-dashboard.js"></script>
+</body>
+
+</html>

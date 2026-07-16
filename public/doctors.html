@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talk to a doctor — PancreaScan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4" />
+          </svg>
+        </span>
+        PancreaScan
+      </a>
+      <ul class="nav-links">
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="link-btn">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="modal modal-wrap doctor-modal-card">
+
+      <!-- Patient/Guest View -->
+      <div id="patient-view-container">
+        <div class="doctor-header">
+          <span class="eyebrow">Doctor contacts</span>
+          <h2>Connect with pancreatic care specialists</h2>
+          <p class="sub">Reach out to experienced doctors who can help with next steps and specialist referrals.</p>
+        </div>
+        <div class="doctor-list" id="doctor-list"></div>
+
+        <hr style="margin:28px 0;border:none;border-top:1px solid var(--border);">
+
+        <h3 style="margin-bottom:6px;">Request a callback</h3>
+        <p class="sub" style="margin-bottom:16px;">Leave your details and a specialist will reach out.</p>
+        <p class="form-message" id="form-message"></p>
+        <form id="doctor-contact-form">
+          <div class="field"><label for="name">Full name</label><input type="text" id="name" required></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" required></div>
+          <div class="field"><label for="phone">Phone (optional)</label><input type="tel" id="phone"></div>
+          <div class="field"><label for="message">Message</label><input type="text" id="message"
+              placeholder="What would you like to discuss?"></div>
+          <button type="submit" class="btn btn-dark">Request callback</button>
+        </form>
+      </div>
+
+
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/doctors.js"></script>
+</body>
+
+</html>

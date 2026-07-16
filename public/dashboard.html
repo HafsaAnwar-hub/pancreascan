@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard — PancreaScan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+    @media (max-width: 900px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .profile-card {
+      background: var(--navy);
+      color: var(--white);
+      padding: 32px;
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+    }
+    .profile-card h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+    .profile-card .info {
+      font-size: 14.5px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+    .upload-zone {
+      border: 2.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 48px 24px;
+      text-align: center;
+      background: var(--white);
+      transition: border-color 0.2s, background-color 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .upload-zone.dragover {
+      border-color: var(--teal);
+      background: #f0fbf9;
+    }
+    .upload-zone svg {
+      margin: 0 auto 16px;
+      color: var(--gray-500);
+      width: 48px;
+      height: 48px;
+    }
+    .upload-zone h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .upload-zone p {
+      font-size: 13.5px;
+      color: var(--gray-500);
+    }
+    .scan-progress-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--navy);
+      border-radius: var(--radius);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      padding: 24px;
+      z-index: 10;
+    }
+    .scan-progress-overlay .scan-rings {
+      margin-bottom: 20px;
+      animation: spin 8s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+    .scan-logs {
+      font-family: monospace;
+      font-size: 12.5px;
+      color: var(--teal);
+      margin-top: 12px;
+      min-height: 18px;
+    }
+    .scan-progress-bar {
+      width: 80%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .scan-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--teal);
+      transition: width 0.1s linear;
+    }
+    .history-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .history-card h3 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .scan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .scan-table th, .scan-table td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .scan-table th {
+      font-weight: 600;
+      color: var(--gray-700);
+      background: var(--surface-light);
+    }
+    .scan-table tr:hover td {
+      background: #fafbfc;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .status-badge.clean {
+      background: #e6f6f2;
+      color: var(--teal-dark);
+    }
+    .status-badge.flagged {
+      background: #fdf0f0;
+      color: #d64545;
+    }
+    .status-badge.analyzing {
+      background: #fff8eb;
+      color: #cca43b;
+    }
+    .doctor-callout {
+      background: #f3f6fa;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .doctor-callout h4 {
+      font-size: 17px;
+      margin: 0 0 6px;
+      color: var(--navy);
+    }
+    .doctor-callout p {
+      font-size: 13.5px;
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .doctor-callout {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4" />
+          </svg>
+        </span>
+        PancreaScan
+      </a>
+      <ul class="nav-links" id="dynamic-nav-links">
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+      </ul>
+      <div class="nav-actions" id="nav-user-actions">
+        <!-- Main JS feeds user controls here -->
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+    <div class="profile-card">
+      <div class="eyebrow" style="color: var(--teal);">Patient Panel</div>
+      <h2 id="patient-welcome">Loading profile...</h2>
+      <div class="info" id="patient-meta">Verify token validation...</div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Upload Card -->
+      <div>
+        <div class="history-card" style="margin-bottom: 24px;">
+          <h3 style="margin-bottom: 8px;">Upload CT Imaging</h3>
+          <p class="sub" style="margin-bottom: 24px; font-size: 14.5px;">Provide an axial CT slice scan (JPEG, PNG, DICOM) to run early detection tumor diagnostic models.</p>
+          
+          <div class="upload-zone" id="upload-zone">
+            <!-- Normal zone -->
+            <div id="upload-prompt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+              <h3>Drag and drop scan file</h3>
+              <p>Supports PNG, JPEG, DICOM slices up to 100MB</p>
+              <button class="btn btn-dark" style="margin-top: 16px; font-size: 13.5px; padding: 8px 16px;">Browse Files</button>
+            </div>
+            
+            <input type="file" id="file-input" style="display: none;" accept="image/png, image/jpeg, .dcm">
+
+            <!-- Scanning overlay (hidden initially) -->
+            <div class="scan-progress-overlay" id="scan-progress-overlay">
+              <svg class="scan-rings" width="80" height="80" viewBox="0 0 240 240">
+                <circle cx="120" cy="120" r="110" fill="none" stroke="var(--teal)" stroke-width="6" stroke-dasharray="100 80" />
+                <circle cx="120" cy="120" r="80" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="50 50" opacity="0.6" />
+                <circle cx="120" cy="120" r="50" fill="none" stroke="white" stroke-width="1.5" stroke-dasharray="20 10" />
+              </svg>
+              <h3 style="color: white; margin-bottom: 4px;">Analyzing CT Scan...</h3>
+              <div class="scan-logs" id="scan-logs">Reading imaging pixel metadata...</div>
+              <div class="scan-progress-bar">
+                <div class="scan-progress-fill" id="scan-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-callout">
+          <div>
+            <h4>Consult with a specialist</h4>
+            <p>Share your reports with verified oncologists and request immediate callbacks.</p>
+          </div>
+          <a href="doctors.html" class="btn btn-dark" style="padding: 10px 18px; font-size: 13.5px;">Contact Doctor</a>
+        </div>
+      </div>
+
+      <!-- History Card -->
+      <div class="history-card" style="height: fit-content;">
+        <h3>
+          <span>Analysis History</span>
+          <span style="font-size: 12px; color: var(--gray-500); font-weight: 500;" id="history-count">0 Scans</span>
+        </h3>
+        <div style="overflow-x: auto;">
+          <table class="scan-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>File Name</th>
+                <th>Diagnostic Result</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="scan-history-list">
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--gray-500); padding: 32px 0;">No scans uploaded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <span class="logo-mark" style="width:30px;height:30px;background:var(--teal);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="width:16px;height:16px;">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4" />
+          </svg>
+        </span>
+        PancreaScan
+      </div>
+      <div class="footer-legal">
+        © 2026 PancreaScan Medical Technologies, Inc. FDA-cleared AI diagnostic support tool.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>
