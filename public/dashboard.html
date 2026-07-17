@@ -3,187 +3,220 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>(function(){if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Patient Dashboard — PancreaScan</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+    
+    .dashboard-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 32px;
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+    }
+    
+    .dashboard-header h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    
+    .dashboard-header p {
+      color: #b8c3d6;
+      font-size: 14px;
+    }
+    
     .dashboard-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 32px;
-      margin-top: 32px;
     }
+    
     @media (max-width: 900px) {
       .dashboard-grid {
         grid-template-columns: 1fr;
       }
     }
-    .profile-card {
-      background: var(--navy);
-      color: var(--white);
-      padding: 32px;
+    
+    .upload-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    
+    .upload-card h3 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: var(--navy-text);
+    }
+    
+    .upload-card p {
       margin-bottom: 24px;
+      font-size: 14px;
     }
-    .profile-card h2 {
-      font-size: 26px;
-      margin-bottom: 8px;
-    }
-    .profile-card .info {
-      font-size: 14.5px;
-      opacity: 0.8;
-      margin-bottom: 20px;
-    }
-    .upload-zone {
-      border: 2.5px dashed var(--border);
+    
+    #upload-zone {
+      border: 2px dashed var(--border);
       border-radius: var(--radius);
       padding: 48px 24px;
       text-align: center;
-      background: var(--white);
-      transition: border-color 0.2s, background-color 0.2s;
       cursor: pointer;
-      position: relative;
+      transition: all 0.2s;
+      background: var(--surface-light);
     }
-    .upload-zone.dragover {
+    
+    #upload-zone:hover {
       border-color: var(--teal);
-      background: #f0fbf9;
+      background: var(--surface-light);
     }
-    .upload-zone svg {
-      margin: 0 auto 16px;
-      color: var(--gray-500);
+    
+    #upload-zone.dragover {
+      border-color: var(--teal);
+      background: var(--surface-light);
+    }
+    
+    #upload-zone svg {
       width: 48px;
       height: 48px;
-    }
-    .upload-zone h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-      color: var(--navy);
-    }
-    .upload-zone p {
-      font-size: 13.5px;
       color: var(--gray-500);
+      margin: 0 auto 16px;
     }
-    .scan-progress-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--navy);
-      border-radius: var(--radius);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--white);
-      padding: 24px;
-      z-index: 10;
+    
+    #upload-zone p {
+      font-size: 14px;
+      color: var(--gray-700);
+      margin: 0;
     }
-    .scan-progress-overlay .scan-rings {
-      margin-bottom: 20px;
-      animation: spin 8s linear infinite;
+    
+    #upload-zone .sub {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-top: 4px;
     }
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
-    .scan-logs {
-      font-family: monospace;
-      font-size: 12.5px;
-      color: var(--teal);
-      margin-top: 12px;
-      min-height: 18px;
-    }
-    .scan-progress-bar {
-      width: 80%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 16px;
-    }
-    .scan-progress-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--teal);
-      transition: width 0.1s linear;
-    }
+    
     .history-card {
-      background: var(--white);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
     }
+    
     .history-card h3 {
       font-size: 20px;
       margin-bottom: 16px;
-      color: var(--navy);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: var(--navy-text);
     }
+    
+    .history-card .count {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 20px;
+    }
+    
     .scan-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
     }
-    .scan-table th, .scan-table td {
-      padding: 14px 12px;
+    
+    .scan-table th,
+    .scan-table td {
+      padding: 12px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
+    
     .scan-table th {
-      font-weight: 600;
-      color: var(--gray-700);
+      font-weight: 700;
+      color: var(--navy-text);
       background: var(--surface-light);
     }
+    
     .scan-table tr:hover td {
-      background: #fafbfc;
+      background: var(--surface-light);
     }
+    
     .status-badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 99px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
     }
+    
     .status-badge.clean {
       background: #e6f6f2;
       color: var(--teal-dark);
     }
+    
     .status-badge.flagged {
       background: #fdf0f0;
       color: #d64545;
     }
+    
     .status-badge.analyzing {
       background: #fff8eb;
       color: #cca43b;
     }
-    .doctor-callout {
-      background: #f3f6fa;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-top: 24px;
-      display: flex;
-      justify-content: space-between;
+    
+    #scan-progress-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 27, 51, 0.9);
+      display: none;
       align-items: center;
-      gap: 16px;
+      justify-content: center;
+      z-index: 1000;
     }
-    .doctor-callout h4 {
-      font-size: 17px;
-      margin: 0 0 6px;
-      color: var(--navy);
+    
+    .progress-modal {
+      background: var(--surface-elevated);
+      border-radius: var(--radius);
+      padding: 40px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
     }
-    .doctor-callout p {
-      font-size: 13.5px;
-      margin: 0;
+    
+    .progress-modal h3 {
+      font-size: 22px;
+      margin-bottom: 24px;
+      color: var(--navy-text);
     }
-    @media (max-width: 600px) {
-      .doctor-callout {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+    
+    .progress-bar-container {
+      height: 8px;
+      background: var(--surface-light);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    
+    #scan-progress-fill {
+      height: 100%;
+      background: var(--teal);
+      width: 0%;
+      transition: width 0.1s;
+    }
+    
+    #scan-logs {
+      font-size: 13px;
+      color: var(--gray-700);
+      font-family: monospace;
+      min-height: 20px;
     }
   </style>
 </head>
@@ -207,89 +240,69 @@
         <li><a href="doctors.html">Doctors</a></li>
       </ul>
       <div class="nav-actions" id="nav-user-actions">
-        <!-- Main JS feeds user controls here -->
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
       </div>
     </div>
   </header>
 
-  <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
-    <div class="profile-card">
-      <div class="eyebrow" style="color: var(--teal);">Patient Panel</div>
-      <h2 id="patient-welcome">Loading profile...</h2>
-      <div class="info" id="patient-meta">Verify token validation...</div>
+  <main class="dashboard-container">
+    <div class="dashboard-header">
+      <h2 id="patient-welcome">Welcome</h2>
+      <p id="patient-meta">Loading patient information...</p>
     </div>
 
     <div class="dashboard-grid">
-      <!-- Upload Card -->
-      <div>
-        <div class="history-card" style="margin-bottom: 24px;">
-          <h3 style="margin-bottom: 8px;">Upload CT Imaging</h3>
-          <p class="sub" style="margin-bottom: 24px; font-size: 14.5px;">Provide an axial CT slice scan (JPEG, PNG, DICOM) to run early detection tumor diagnostic models.</p>
-          
-          <div class="upload-zone" id="upload-zone">
-            <!-- Normal zone -->
-            <div id="upload-prompt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
-              </svg>
-              <h3>Drag and drop scan file</h3>
-              <p>Supports PNG, JPEG, DICOM slices up to 100MB</p>
-              <button class="btn btn-dark" style="margin-top: 16px; font-size: 13.5px; padding: 8px 16px;">Browse Files</button>
-            </div>
-            
-            <input type="file" id="file-input" style="display: none;" accept="image/png, image/jpeg, .dcm">
-
-            <!-- Scanning overlay (hidden initially) -->
-            <div class="scan-progress-overlay" id="scan-progress-overlay">
-              <svg class="scan-rings" width="80" height="80" viewBox="0 0 240 240">
-                <circle cx="120" cy="120" r="110" fill="none" stroke="var(--teal)" stroke-width="6" stroke-dasharray="100 80" />
-                <circle cx="120" cy="120" r="80" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="50 50" opacity="0.6" />
-                <circle cx="120" cy="120" r="50" fill="none" stroke="white" stroke-width="1.5" stroke-dasharray="20 10" />
-              </svg>
-              <h3 style="color: white; margin-bottom: 4px;">Analyzing CT Scan...</h3>
-              <div class="scan-logs" id="scan-logs">Reading imaging pixel metadata...</div>
-              <div class="scan-progress-bar">
-                <div class="scan-progress-fill" id="scan-progress-fill"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="doctor-callout">
-          <div>
-            <h4>Consult with a specialist</h4>
-            <p>Share your reports with verified oncologists and request immediate callbacks.</p>
-          </div>
-          <a href="doctors.html" class="btn btn-dark" style="padding: 10px 18px; font-size: 13.5px;">Contact Doctor</a>
+      <!-- Upload Section -->
+      <div class="upload-card">
+        <h3>Upload CT Scan</h3>
+        <p>Upload your DICOM, PNG, or JPEG CT scan images for AI-powered analysis.</p>
+        
+        <div id="upload-zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <p><strong>Click to upload</strong> or drag and drop</p>
+          <p class="sub">DICOM, PNG, or JPEG (max 500 MB)</p>
+          <input type="file" id="file-input" accept=".dcm,.png,.jpg,.jpeg" style="display: none;">
         </div>
       </div>
 
-      <!-- History Card -->
-      <div class="history-card" style="height: fit-content;">
-        <h3>
-          <span>Analysis History</span>
-          <span style="font-size: 12px; color: var(--gray-500); font-weight: 500;" id="history-count">0 Scans</span>
-        </h3>
-        <div style="overflow-x: auto;">
-          <table class="scan-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>File Name</th>
-                <th>Diagnostic Result</th>
-                <th>Confidence</th>
-              </tr>
-            </thead>
-            <tbody id="scan-history-list">
-              <tr>
-                <td colspan="4" style="text-align: center; color: var(--gray-500); padding: 32px 0;">No scans uploaded yet.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <!-- Scan History Section -->
+      <div class="history-card">
+        <h3>Scan History</h3>
+        <p class="count" id="history-count">Loading...</p>
+        
+        <table class="scan-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>File Name</th>
+              <th>Result</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+          <tbody id="scan-history-list">
+            <tr>
+              <td colspan="4" style="text-align: center; color: var(--gray-500); padding: 32px 0;">Loading scan history...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </main>
+
+  <!-- Scan Progress Overlay -->
+  <div id="scan-progress-overlay">
+    <div class="progress-modal">
+      <h3>Analyzing CT Scan</h3>
+      <div class="progress-bar-container">
+        <div id="scan-progress-fill"></div>
+      </div>
+      <p id="scan-logs">Initializing...</p>
+    </div>
+  </div>
 
   <footer>
     <div class="container footer-row">
@@ -303,7 +316,7 @@
         PancreaScan
       </div>
       <div class="footer-legal">
-        © 2026 PancreaScan Medical Technologies, Inc. FDA-cleared AI diagnostic support tool.
+        © 2026 PancreaScan Medical Technologies, Inc. Patient Dashboard.
       </div>
     </div>
   </footer>

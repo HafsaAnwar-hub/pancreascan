@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
+const fs = require('fs');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const doctorRoutes = require('./routes/doctorRoutes');
@@ -20,8 +21,18 @@ app.use('/api/doctors', doctorRoutes);
 app.use('/api/scans', scanRoutes);
 app.use('/api/admin', adminRoutes);
 
+// Catch-all route: serve static files if they exist, otherwise fallback to index.html
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api')) return next();
+  
+  const filePath = path.join(__dirname, '..', 'public', req.path);
+  
+  // Check if the requested file exists
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+    return res.sendFile(filePath);
+  }
+  
+  // Fallback to index.html for non-existent routes (SPA-like behavior)
   res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });
 

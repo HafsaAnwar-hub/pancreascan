@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>(function(){if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard — PancreaScan</title>
   <link rel="stylesheet" href="css/style.css">
@@ -16,7 +17,7 @@
     }
 
     .stat-card {
-      background: var(--white);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
@@ -37,7 +38,7 @@
       font-size: 32px;
       font-family: var(--font-head);
       font-weight: 700;
-      color: var(--navy);
+      color: var(--navy-text);
     }
 
     .admin-grid {
@@ -47,7 +48,7 @@
     }
 
     .table-card {
-      background: var(--white);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
@@ -57,7 +58,7 @@
     .table-card h3 {
       font-size: 20px;
       margin-bottom: 16px;
-      color: var(--navy);
+      color: var(--navy-text);
     }
 
     .admin-table {
@@ -75,19 +76,20 @@
 
     .admin-table th {
       font-weight: 700;
-      color: var(--navy);
+      color: var(--navy-text);
       background: var(--surface-light);
     }
 
     .admin-table tr:hover td {
-      background: #fafbfc;
+      background: var(--surface-light);
     }
 
     .role-select {
       padding: 6px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: #f7f8fb;
+      background: var(--surface-light);
+      color: var(--ink);
       font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
@@ -126,7 +128,7 @@
     }
 
     .tab-btn.active {
-      color: var(--navy);
+      color: var(--navy-text);
       border-bottom-color: var(--teal);
     }
   </style>
@@ -151,10 +153,8 @@
         <li><a href="doctors.html">Doctors</a></li>
       </ul>
       <div class="nav-actions" id="nav-user-actions">
-        <!-- JS inserts controls -->
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
       </div>
-      <button id="theme-toggle" class="btn btn-outline" style="border-color: var(--border); color: var(--ink);"
-        aria-label="Toggle dark mode">🌙</button>
     </div>
   </header>
 
@@ -208,12 +208,13 @@
               <th>Email Address</th>
               <th>Date Registered</th>
               <th>System Role</th>
+              <th>Approval</th>
               <th style="text-align: right;">Actions</th>
             </tr>
           </thead>
           <tbody id="admin-users-list">
             <tr>
-              <td colspan="5" style="text-align: center; color: var(--gray-500); padding: 32px 0;">Loading user
+              <td colspan="6" style="text-align: center; color: var(--gray-500); padding: 32px 0;">Loading user
                 records...</td>
             </tr>
           </tbody>

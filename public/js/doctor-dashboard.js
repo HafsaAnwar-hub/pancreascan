@@ -65,7 +65,7 @@ window.switchTab = function (tabId) {
           <div class="inquiry-card">
             <div class="inquiry-header">
               <div>
-                <h4 style="margin: 0 0 4px; font-size: 17px; color: var(--navy);">${escapeHtml(req.name)}</h4>
+                <h4 style="margin: 0 0 4px; font-size: 17px; color: var(--navy-text);">${escapeHtml(req.name)}</h4>
                 <span style="font-size: 12.5px; color: var(--gray-500);">${date}</span>
               </div>
               <span class="status-pill ${pillClass}">${pillText}</span>
@@ -203,7 +203,7 @@ window.switchTab = function (tabId) {
                       <span class="status-badge ${badgeClass}">${badgeText}</span>
                       <span style="font-size: 12px; color: var(--gray-500); display: block; margin-top: 4px;">${escapeHtml(scan.result)}</span>
                     </td>
-                    <td style="font-weight: 700; color: var(--navy);">${scan.confidence}% <span style="font-size: 11px; color: var(--gray-500); font-weight: normal; display: block;">in ${scan.analysisTime}s</span></td>
+                    <td style="font-weight: 700; color: var(--navy-text);">${scan.confidence}% <span style="font-size: 11px; color: var(--gray-500); font-weight: normal; display: block;">in ${scan.analysisTime}s</span></td>
                   </tr>
                 `;
               }).join('')}
@@ -212,25 +212,25 @@ window.switchTab = function (tabId) {
         `;
 
       panelEl.innerHTML = `
-        <h3 style="font-size: 22px; color: var(--navy); margin-bottom: 6px;">Patient File: ${name}</h3>
+        <h3 style="font-size: 22px; color: var(--navy-text); margin-bottom: 6px;">Patient File: ${name}</h3>
         <p style="color: var(--gray-500); font-size: 14px; margin-bottom: 24px;">Demographics and imaging database records.</p>
         
         <div class="patient-meta-grid">
           <div>
             <strong style="display: block; font-size: 12px; text-transform: uppercase; color: var(--gray-500);">Full Name</strong>
-            <span style="font-size: 15px; font-weight: 600; color: var(--navy);">${name}</span>
+            <span style="font-size: 15px; font-weight: 600; color: var(--navy-text);">${name}</span>
           </div>
           <div>
             <strong style="display: block; font-size: 12px; text-transform: uppercase; color: var(--gray-500);">Email Address</strong>
-            <span style="font-size: 15px; font-weight: 600; color: var(--navy);">${email}</span>
+            <span style="font-size: 15px; font-weight: 600; color: var(--navy-text);">${email}</span>
           </div>
           <div>
             <strong style="display: block; font-size: 12px; text-transform: uppercase; color: var(--gray-500);">Date of Birth</strong>
-            <span style="font-size: 15px; font-weight: 600; color: var(--navy);">${dob}</span>
+            <span style="font-size: 15px; font-weight: 600; color: var(--navy-text);">${dob}</span>
           </div>
         </div>
 
-        <h4 style="font-size: 16px; font-weight: 700; color: var(--navy); border-bottom: 1.5px solid var(--border); padding-bottom: 8px; margin-bottom: 16px;">CT Diagnostics Scan History</h4>
+        <h4 style="font-size: 16px; font-weight: 700; color: var(--navy-text); border-bottom: 1.5px solid var(--border); padding-bottom: 8px; margin-bottom: 16px;">CT Diagnostics Scan History</h4>
         <div style="overflow-x: auto;">
           ${scanListHtml}
         </div>

@@ -6,6 +6,14 @@ const userSchema = new mongoose.Schema({
   password: { type: String, required: true },
   dob: { type: String },
   role: { type: String, enum: ['patient', 'doctor', 'admin'], default: 'patient' },
+  isApproved: {
+    type: Boolean,
+    default: function() {
+      return this.role !== 'doctor';
+    }
+  },
+  resetToken: { type: String },
+  resetTokenExpiry: { type: Date },
   createdAt: { type: Date, default: Date.now }
 });
 

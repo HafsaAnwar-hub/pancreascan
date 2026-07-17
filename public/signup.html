@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>(function(){if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create account — PancreaScan</title>
   <link rel="stylesheet" href="css/style.css">
@@ -27,6 +28,7 @@
         <li><a href="doctors.html">Doctors</a></li>
       </ul>
       <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
         <a href="login.html" class="link-btn">Log in</a>
       </div>
     </div>
@@ -60,7 +62,7 @@
         </div>
         <div class="field">
           <label for="role">Account Type</label>
-          <select id="role" style="width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: #f7f8fb; font-size: 14.5px; font-family: inherit; font-weight: 500;">
+          <select id="role" style="width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 14.5px; font-family: inherit; font-weight: 500;">
             <option value="patient" selected>Patient</option>
             <option value="doctor">Doctor</option>
             <option value="admin">Administrator</option>

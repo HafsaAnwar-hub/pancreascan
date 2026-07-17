@@ -1,4 +1,49 @@
 (function () {
+  const THEME_KEY = 'ps_theme';
+
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncToggleButtons(theme) {
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    });
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    localStorage.setItem(THEME_KEY, theme);
+    syncToggleButtons(theme);
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') {
+      applyTheme(saved);
+      return;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme('dark');
+      return;
+    }
+    syncToggleButtons('light');
+  }
+
+  initTheme();
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.theme-toggle');
+    if (!btn) return;
+    applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+  });
+
   const token = localStorage.getItem('ps_token');
   const userRaw = localStorage.getItem('ps_user');
   const navLinks = document.querySelector('.nav-links');
@@ -14,27 +59,26 @@
     }
   }
 
-  // 1. PAGE ROUTING ACCESS CONTROL (SECURITY REDIRECTS)
   const path = window.location.pathname.toLowerCase();
-  
-  if (path.includes('dashboard.html')) {
+  const filename = path.split('/').pop() || path;
+
+  if (filename.includes('dashboard') && !filename.includes('doctor') && !filename.includes('admin')) {
     if (!user || user.role !== 'patient') {
       window.location.href = 'login.html';
       return;
     }
-  } else if (path.includes('doctor-dashboard.html')) {
+  } else if (filename.includes('doctor-dashboard')) {
     if (!user || user.role !== 'doctor') {
       window.location.href = 'login.html';
       return;
     }
-  } else if (path.includes('admin-dashboard.html')) {
+  } else if (filename.includes('admin-dashboard')) {
     if (!user || user.role !== 'admin') {
       window.location.href = 'login.html';
       return;
     }
   }
 
-  // 2. DYNAMIC NAVBAR NAVIGATION LINKS
   if (user && navLinks) {
     let dashboardLink = '';
     if (user.role === 'patient') {
@@ -46,7 +90,6 @@
     }
 
     if (dashboardLink) {
-      // Avoid duplicate link injection if script runs twice
       const existingDashLink = navLinks.querySelector('.dash-injected-link');
       if (!existingDashLink) {
         const li = document.createElement('li');
@@ -57,13 +100,15 @@
     }
   }
 
-  // 3. LOG OUT AND NAVBAR STATE
   if (user && actions) {
+    const themeIcon = getTheme() === 'dark' ? '☀️' : '🌙';
     actions.innerHTML = `
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">${themeIcon}</button>
       <span class="link-btn" style="font-weight: 600;">Hi, ${user.name.split(' ')[0]}</span>
       <a href="#" class="btn btn-primary" id="logout-btn">Log out</a>
     `;
-    
+    syncToggleButtons(getTheme());
+
     document.getElementById('logout-btn').addEventListener('click', (e) => {
       e.preventDefault();
       localStorage.removeItem('ps_token');

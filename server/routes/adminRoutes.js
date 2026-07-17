@@ -95,4 +95,19 @@ router.delete('/callbacks/:id', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// Toggle user approval status (e.g. for doctors)
+router.patch('/users/:id/approve', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { isApproved } = req.body;
+    if (typeof isApproved !== 'boolean') {
+      return res.status(400).json({ message: 'isApproved field must be a boolean' });
+    }
+    const user = await User.findByIdAndUpdate(req.params.id, { isApproved }, { new: true }).select('-password');
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    res.json({ message: isApproved ? 'User approved successfully' : 'User approval revoked', user });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error', error: err.message });
+  }
+});
+
 module.exports = router;

@@ -55,13 +55,13 @@
         
         return `
           <tr>
-            <td style="font-weight: 500; color: var(--navy);">${date}</td>
+            <td style="font-weight: 500; color: var(--navy-text);">${date}</td>
             <td style="font-family: monospace; font-size: 13px;">${escapeHtml(scan.fileName)}</td>
             <td>
               <span class="status-badge ${badgeClass}">${badgeText}</span>
               <span style="font-size: 12px; color: var(--gray-500); display: block; margin-top: 4px;">${escapeHtml(scan.result)}</span>
             </td>
-            <td style="font-weight: 600; color: var(--navy);">${scan.confidence}% <span style="font-size: 11px; color: var(--gray-500); font-weight: normal; display: block;">in ${scan.analysisTime}s</span></td>
+            <td style="font-weight: 600; color: var(--navy-text);">${scan.confidence}% <span style="font-size: 11px; color: var(--gray-500); font-weight: normal; display: block;">in ${scan.analysisTime}s</span></td>
           </tr>
         `;
       }).join('');

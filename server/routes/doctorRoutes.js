@@ -6,9 +6,9 @@ const requireAuth = require('../middleware/auth');
 const router = express.Router();
 
 const DOCTORS = [
-  { name: 'Dr. Amina Patel', role: 'Pancreatic Surgeon', phone: '+1 (555) 014-8' },
-  { name: 'Dr. Daniel Brooks', role: 'Medical Oncologist', phone: '+1 (555) 014-9' },
-  { name: 'Dr. Sofia Chen', role: 'Radiologist', phone: '+1 (555) 015-0' }
+  { name: 'Dr. Fatima Khan', role: 'Pancreatic Surgeon', phone: '+92 300 1234567' },
+  { name: 'Dr. Ahmed Malik', role: 'Medical Oncologist', phone: '+92 301 2345678' },
+  { name: 'Dr. Ayesha Siddiqui', role: 'Radiologist', phone: '+92 302 3456789' }
 ];
 
 router.get('/', (req, res) => {

@@ -61,21 +61,40 @@ window.switchAdminTab = function (tabId) {
       const data = await res.json();
       
       if (!res.ok) {
-        listEl.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #d64545;">${data.message || 'Failed to load users.'}</td></tr>`;
+        listEl.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #d64545;">${data.message || 'Failed to load users.'}</td></tr>`;
         return;
       }
 
       if (data.users.length === 0) {
-        listEl.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--gray-500); padding: 24px 0;">No registered users found.</td></tr>`;
+        listEl.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--gray-500); padding: 24px 0;">No registered users found.</td></tr>`;
         return;
       }
 
       listEl.innerHTML = data.users.map(u => {
         const joinDate = new Date(u.createdAt).toLocaleDateString();
         
+        let approvalHtml = '<span style="color: var(--gray-400);">-</span>';
+        if (u.role === 'doctor') {
+          if (u.isApproved) {
+            approvalHtml = `
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="display:inline-block; padding:4px 8px; border-radius:99px; background:#e6f6f2; color:#0f766e; font-size:12px; font-weight:700;">Approved</span>
+                <button style="background:none; border:none; color:#dc2626; font-size:12px; font-weight:600; cursor:pointer; text-decoration:underline; padding: 0;" onclick="toggleDoctorApproval('${u._id}', false)">Revoke</button>
+              </div>
+            `;
+          } else {
+            approvalHtml = `
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="display:inline-block; padding:4px 8px; border-radius:99px; background:#fff8eb; color:#d97706; font-size:12px; font-weight:700;">Pending</span>
+                <button style="background:#e6f6f2; border:1px solid #2dd4bf; color:#0f766e; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:700; cursor:pointer;" onclick="toggleDoctorApproval('${u._id}', true)">Approve</button>
+              </div>
+            `;
+          }
+        }
+        
         return `
           <tr>
-            <td style="font-weight: 600; color: var(--navy);">${escapeHtml(u.name)}</td>
+            <td style="font-weight: 600; color: var(--navy-text);">${escapeHtml(u.name)}</td>
             <td>${escapeHtml(u.email)}</td>
             <td>${joinDate}</td>
             <td>
@@ -85,6 +104,7 @@ window.switchAdminTab = function (tabId) {
                 <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
               </select>
             </td>
+            <td>${approvalHtml}</td>
             <td style="text-align: right;">
               <button class="delete-btn" onclick="deleteUserAccount('${u._id}', '${escapeHtml(u.name)}')">Delete Account</button>
             </td>
@@ -93,9 +113,32 @@ window.switchAdminTab = function (tabId) {
       }).join('');
 
     } catch (err) {
-      listEl.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #d64545;">Server request failed.</td></tr>`;
+      listEl.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #d64545;">Server request failed.</td></tr>`;
     }
   }
+
+  window.toggleDoctorApproval = async function (userId, isApproved) {
+    try {
+      const res = await fetch(`/api/admin/users/${userId}/approve`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ isApproved })
+      });
+      
+      if (res.ok) {
+        loadStats();
+        loadUsers();
+      } else {
+        const err = await res.json();
+        alert(`Failed to update approval status: ${err.message}`);
+      }
+    } catch (e) {
+      alert('Error updating approval status.');
+    }
+  };
 
   window.updateUserRole = async function (userId, newRole) {
     try {
